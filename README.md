@@ -18,8 +18,8 @@
 3. Выполните домашнее задание и заполните локальную копию файла `README.md`:
    - в начале файла укажите название занятия, свою фамилию и имя;
    - для каждого задания добавьте решение в требуемом формате: текст, код, скриншоты или ссылка;
-   - чтобы добавить скриншоты, воспользуйтесь инструкцией [«Как вставить скриншот в шаблон с решением»](https://github.com/netology-code/sys-pattern-homework/blob/main/screen-instruction.md);
-   - оформите ответы с помощью Markdown. Подробнее о разметке — в [инструкции по Markdown](https://github.com/netology-code/sys-pattern-homework/blob/main/md-instruction.md).
+   - чтобы добавить скриншоты, воспользуйтесь инструкцией [«Как вставить скриншот в шаблон с решением»](https://gitverse.ru/netology/sys-pattern-homework/content/main/screen-instruction.md);
+   - оформите ответы с помощью Markdown. Подробнее о разметке — в [инструкции по Markdown](https://gitverse.ru/netology/sys-pattern-homework/content/main/md-instruction.md).
 
 4. Подготовьте `README.md` и другие файлы, которые нужны для проверки решения, к коммиту с помощью `git add`. Затем сделайте коммит и отправьте его в свой форк на GitHub или GitVerse:
 
