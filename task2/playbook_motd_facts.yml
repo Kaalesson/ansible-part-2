@@ -1,0 +1,20 @@
+---
+- name: Configure dynamic MOTD with host facts
+  hosts: all
+  become: yes
+  vars:
+    motd_message: |
+      ==================================================
+      Hostname: {{ ansible_hostname }}
+      IP-адрес: {{ ansible_default_ipv4.address | default(ansible_all_ipv4_addresses[0]) }}
+      Хорошего рабочего дня, системный администратор!
+      ==================================================
+
+  tasks:
+    - name: Set dynamic /etc/motd
+      ansible.builtin.copy:
+        content: "{{ motd_message }}"
+        dest: /etc/motd
+        owner: root
+        group: root
+        mode: '0644'

@@ -1,0 +1,29 @@
+---
+- name: Download and extract archive
+  hosts: all
+  become: yes
+  vars:
+    gh_user: "Kaalesson"
+    gh_repo: "ansible-part-2"
+    archive_url: "{{ 'https://github.com/' + gh_user + '/' + gh_repo + '/archive/refs/heads/main.tar.gz' }}"
+    download_path: "/tmp/repo.tar.gz"
+    extract_dir: "/opt/extracted_repo"
+
+  tasks:
+    - name: Create destination directory
+      ansible.builtin.file:
+        path: "{{ extract_dir }}"
+        state: directory
+        mode: '0755'
+
+    - name: Download archive
+      ansible.builtin.get_url:
+        url: "{{ archive_url }}"
+        dest: "{{ download_path }}"
+        mode: '0644'
+
+    - name: Extract archive into created directory
+      ansible.builtin.unarchive:
+        src: "{{ download_path }}"
+        dest: "{{ extract_dir }}"
+        remote_src: yes

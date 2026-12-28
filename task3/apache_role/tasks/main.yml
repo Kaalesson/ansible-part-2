@@ -1,0 +1,59 @@
+---
+- name: Install Apache web server
+  ansible.builtin.package:
+    name: "{{ apache_package }}"
+    state: present
+
+- name: Configure Apache (KeepAlive parameter)
+  ansible.builtin.lineinfile:
+    path: "{{ apache_config_path }}"
+    regexp: '^KeepAlive '
+    line: 'KeepAlive On'
+  notify: Restart Apache
+
+- name: Enable default Apache site (Debian/Ubuntu)
+  ansible.builtin.command: a2ensite 000-default.conf
+  args:
+    creates: /etc/apache2/sites-enabled/000-default.conf
+  when: ansible_facts["os_family"] == "Debian"
+  notify: Restart Apache
+
+- name: Deploy index.html from Jinja2 template
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ web_root }}/index.html"
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Check installed firewall services
+  ansible.builtin.service_facts:
+
+- name: Open port 80 in UFW (Ubuntu/Debian)
+  community.general.ufw:
+    rule: allow
+    port: '80'
+    proto: tcp
+  when: "'ufw.service' in ansible_facts.services and ansible_facts.services['ufw.service'].state == 'running'"
+
+- name: Open port 80 in firewalld (RHEL/CentOS)
+  ansible.posix.firewalld:
+    port: 80/tcp
+    permanent: yes
+    state: enabled
+    immediate: yes
+  when: "'firewalld.service' in ansible_facts.services and ansible_facts.services['firewalld.service'].state == 'running'"
+
+- name: Start Apache and enable autostart
+  ansible.builtin.service:
+    name: "{{ apache_service }}"
+    state: started
+    enabled: yes
+
+- name: Flush handlers before checking web availability
+  ansible.builtin.meta: flush_handlers
+
+- name: Verify web page returns HTTP 200
+  ansible.builtin.uri:
+    url: "http://[::1]"
+    status_code: 200

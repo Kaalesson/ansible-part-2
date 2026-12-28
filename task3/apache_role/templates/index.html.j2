@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Характеристики сервера {{ ansible_facts['hostname'] }}</title>
+</head>
+<body>
+    <h1>Информация о сервере: {{ ansible_facts['hostname'] }}</h1>
+    <ul>
+        <li><strong>CPU (vCPUs):</strong> {{ ansible_facts['processor_vcpus'] }}</li>
+        <li><strong>RAM (ОЗУ):</strong> {{ ansible_facts['memtotal_mb'] }} МБ</li>
+        {% set first_disk = (ansible_facts['devices'].keys() | reject('search', '^(loop|ram|sr|fd)') | list | first) %}
+        <li><strong>Первый HDD ({{ first_disk }}):</strong> {{ ansible_facts['devices'][first_disk]['size'] }}</li>
+        <li><strong>IP-адрес:</strong> {{ ansible_facts['default_ipv4']['address'] | default(ansible_facts['all_ipv4_addresses'][0]) }}</li>
+    </ul>
+</body>
+</html>

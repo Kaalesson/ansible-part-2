@@ -1,0 +1,16 @@
+---
+- name: Install and enable tuned service
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Install tuned package
+      ansible.builtin.package:
+        name: tuned
+        state: present
+
+    - name: Start tuned daemon and enable autostart
+      ansible.builtin.service:
+        name: tuned
+        state: started
+        enabled: yes

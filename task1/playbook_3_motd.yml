@@ -1,0 +1,18 @@
+---
+- name: Configure custom MOTD
+  hosts: all
+  become: yes
+  vars:
+    custom_motd: |
+      =========================================
+      Добро пожаловать на сервер под управлением Ansible!
+      =========================================
+
+  tasks:
+    - name: Update /etc/motd file
+      ansible.builtin.copy:
+        content: "{{ custom_motd }}"
+        dest: /etc/motd
+        owner: root
+        group: root
+        mode: '0644'
